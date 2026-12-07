@@ -71,7 +71,7 @@ describe("comment", () => {
     "PROCEDURAL LANGUAGE plpgsql",
     "LARGE OBJECT 12345",
     "MATERIALIZED VIEW my_materialized_view",
-    // "OPERATOR + (INT, INT)", // Not supported by parser
+    "OPERATOR + (INT, INT)",
     "OPERATOR CLASS my_operator_class USING btree",
     "OPERATOR FAMILY my_operator_family USING btree",
     "POLICY my_policy ON my_table",

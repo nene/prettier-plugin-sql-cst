@@ -53,6 +53,8 @@ export const commentMap: CstToDocMap<AllCommentNodes> = {
     group(print.spaced(["largeObjectKw", "oid"])),
   comment_target_materialized_view: (print) =>
     group(print.spaced(["materializedViewKw", "name"])),
+  comment_target_operator: (print) =>
+    group(print.spaced(["operatorKw", "name", "types"])),
   comment_target_operator_class: (print) =>
     group(print.spaced(["operatorClassKw", "name", "usingKw", "methodName"])),
   comment_target_operator_family: (print) =>
