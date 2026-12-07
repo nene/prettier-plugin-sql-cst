@@ -65,7 +65,7 @@ describe("comment", () => {
     "FOREIGN TABLE my_foreign_table",
     "FUNCTION my_function",
     "FUNCTION my_function(INT, TEXT)",
-    // "FUNCTION my_function()", // Not supported by parser
+    "FUNCTION my_function()",
     "INDEX my_index",
     "LANGUAGE mylang",
     "PROCEDURAL LANGUAGE plpgsql",
