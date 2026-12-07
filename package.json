@@ -1,6 +1,6 @@
 {
   "name": "prettier-plugin-sql-cst",
-  "version": "0.26.2",
+  "version": "0.26.3",
   "description": "Prettier plugin for SQL",
   "contributors": [
     "Abraham Guo <abrahamjguo@gmail.com>",
