@@ -58,6 +58,45 @@ describe("sqlFunctionCase option", () => {
     `);
   });
 
+  describe("special builtin functions", () => {
+    it(`changes case of cast()`, async () => {
+      expect(
+        await pretty(`SELECT CAST(a AS INT)`, {
+          sqlKeywordCase: "preserve",
+          sqlTypeCase: "preserve",
+          sqlFunctionCase: "lower",
+        }),
+      ).toBe(dedent`
+        SELECT cast(a AS INT)
+      `);
+    });
+
+    it(`changes case of raise()`, async () => {
+      expect(
+        await pretty(`SELECT RAISE(ABORT, 'Oh no')`, {
+          sqlKeywordCase: "preserve",
+          sqlTypeCase: "preserve",
+          sqlFunctionCase: "lower",
+        }),
+      ).toBe(dedent`
+        SELECT raise(ABORT, 'Oh no')
+      `);
+    });
+
+    it(`changes case of extract()`, async () => {
+      expect(
+        await pretty(`SELECT EXTRACT(DAY FROM my_date)`, {
+          sqlKeywordCase: "preserve",
+          sqlTypeCase: "preserve",
+          sqlFunctionCase: "lower",
+          dialect: "postgresql",
+        }),
+      ).toBe(dedent`
+        SELECT extract(DAY FROM my_date)
+      `);
+    });
+  });
+
   ["FUNCTION", "PROCEDURE"].forEach((funcKw) => {
     it(`changes case of function name in CREATE ${funcKw}`, async () => {
       expect(

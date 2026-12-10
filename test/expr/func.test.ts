@@ -36,10 +36,10 @@ describe("functions", () => {
 
   it(`keeps empty CREATE FUNCTION params on one line`, async () => {
     expect(
-      await pretty(
-        `CREATE FUNCTION my_func() AS (SELECT 1)`,
-        { printWidth: 10, dialect: "bigquery" },
-      ),
+      await pretty(`CREATE FUNCTION my_func() AS (SELECT 1)`, {
+        printWidth: 10,
+        dialect: "bigquery",
+      }),
     ).toBe(dedent`
       CREATE FUNCTION my_func() AS
         (
@@ -49,9 +49,8 @@ describe("functions", () => {
   });
 
   it(`preserves block comments inside empty function args`, async () => {
-    expect(
-      await pretty(`SELECT my_func(/* comment */)`, { printWidth: 25 }),
-    ).toBe(dedent`
+    expect(await pretty(`SELECT my_func(/* comment */)`, { printWidth: 25 }))
+      .toBe(dedent`
       SELECT my_func(
         /* comment */
       )
@@ -169,6 +168,45 @@ describe("functions", () => {
       await testBigquery(`SELECT any_value(fruit)`);
       await testBigquery(`SELECT any_value(fruit HAVING MAX sold)`);
       await testBigquery(`SELECT any_value(fruit HAVING MIN sold)`);
+    });
+  });
+
+  describe("trim", () => {
+    it(`formats TRIM(..FROM..)`, async () => {
+      await testPostgresql(`SELECT trim('abc' FROM 'faabc')`);
+      await testPostgresql(`SELECT trim(BOTH 'abc' FROM 'faabc')`);
+      await testPostgresql(`SELECT trim(FROM 'faabc', 'abc')`);
+      await testPostgresql(`SELECT trim('faabc', 'abc')`);
+    });
+  });
+
+  describe("substring", () => {
+    it(`formats SUBSTRING(..FROM..FOR..)`, async () => {
+      await testPostgresql(`SELECT substring('foobar' FROM 2 FOR 3)`);
+      await testPostgresql(`SELECT substring('foobar' FOR 3 FROM 2)`);
+      await testPostgresql(`SELECT substring('foobar' FOR 2)`);
+      await testPostgresql(`SELECT substring('foobar' FROM 3)`);
+    });
+
+    it(`formats SUBSTRING(..SIMILAR..ESCAPE..)`, async () => {
+      await testPostgresql(
+        `SELECT substring('foobar' SIMILAR '%#"o_a#"_' ESCAPE '#')`,
+      );
+    });
+  });
+
+  describe("position", () => {
+    it(`formats POSITION(..IN..)`, async () => {
+      await testPostgresql(`SELECT position('abc' IN 'faabc')`);
+    });
+  });
+
+  describe("overlay", () => {
+    it(`formats OVERLAY(..PLACING..FROM..FOR..)`, async () => {
+      await testPostgresql(
+        `SELECT overlay('Txxxxas' PLACING 'hom' FROM 2 FOR 4)`,
+      );
+      await testPostgresql(`SELECT overlay('Txxxxas' PLACING 'hom' FROM 2)`);
     });
   });
 });

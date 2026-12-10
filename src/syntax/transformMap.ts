@@ -19,9 +19,11 @@ import { explainMap } from "./explain";
 import { exprMap } from "./expr";
 import { extensionMap } from "./extension";
 import { frameMap } from "./frame";
+import { funcCallMap } from "./func_call";
 import { functionMap } from "./function";
 import { indexMap } from "./index";
 import { insertMap } from "./insert";
+import { literalMap } from "./literal";
 import { mergeMap } from "./merge";
 import { otherClausesMap } from "./other_clauses";
 import { renameTableMap } from "./rename_table";
@@ -71,9 +73,11 @@ export const transformMap: CstToDocMap<Node> = {
   ...exprMap,
   ...extensionMap,
   ...frameMap,
+  ...funcCallMap,
   ...functionMap,
   ...indexMap,
   ...insertMap,
+  ...literalMap,
   ...mergeMap,
   ...otherClausesMap,
   ...parameterMap,
