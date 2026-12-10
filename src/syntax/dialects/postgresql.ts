@@ -1,7 +1,7 @@
 import { AllPostgresqlNodes } from "sql-parser-cst";
 import { CstToDocMap } from "../../CstToDocMap";
 import { group } from "../../print_utils";
-import { printLiteral } from "../expr";
+import { printLiteral } from "../literal";
 
 export const postgresqlMap: CstToDocMap<AllPostgresqlNodes> = {
   postgresql_operator_expr: (print) => print(["operatorKw", "expr"]),

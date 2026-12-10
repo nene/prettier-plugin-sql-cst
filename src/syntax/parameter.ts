@@ -1,6 +1,5 @@
 import { AllParameterNodes } from "sql-parser-cst";
 import { CstToDocMap } from "../CstToDocMap";
-import { printLiteral } from "./expr";
 import { group } from "../print_utils";
 
 export const parameterMap: CstToDocMap<AllParameterNodes> = {

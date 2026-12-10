@@ -178,8 +178,6 @@ export const exprMap: CstToDocMap<AllExprNodes> = {
   extract_expr: (print) => print(["extractKw", "args"]),
   extract_from: (print) => print.spaced(["unit", "fromKw", "expr"]),
   week_expr: (print) => print(["weekKw", "args"]),
-  interval_literal: (print) =>
-    print.spaced(["intervalKw", "precision", "value", "unit"]),
   array_literal_expr: (print) => print(["arrayKw", "expr"]),
   array_expr: (print) =>
     group(["[", indent([softline, print("expr")]), softline, "]"]),
@@ -191,26 +189,6 @@ export const exprMap: CstToDocMap<AllExprNodes> = {
   full_text_match_expr: (print) =>
     print.spaced(["matchKw", "columns", "againstKw", "args"]),
   full_text_match_args: (print) => print.spaced(["expr", "modifier"]),
-  /** cst-ignore: value */
-  number_literal: (print) => print("text"),
-  /** cst-ignore: value */
-  boolean_literal: (print, node, path, options) =>
-    printLiteral(node.valueKw, options),
-  /** cst-ignore: value */
-  string_literal: (print) => print("text"),
-  /** cst-ignore: value */
-  blob_literal: (print) => print("text"),
-  /** cst-ignore: value */
-  null_literal: (print, node, path, options) =>
-    printLiteral(node.nullKw, options),
-  numeric_literal: (print) => print.spaced(["numericKw", "string"]),
-  bignumeric_literal: (print) => print.spaced(["bignumericKw", "string"]),
-  date_literal: (print) => print.spaced(["dateKw", "string"]),
-  time_literal: (print) => print.spaced(["timeKw", "string"]),
-  datetime_literal: (print) => print.spaced(["datetimeKw", "string"]),
-  timestamp_literal: (print) => print.spaced(["timestampKw", "string"]),
-  json_literal: (print) => print.spaced(["jsonKw", "string"]),
-  jsonb_literal: (print) => print.spaced(["jsonbKw", "string"]),
   /** cst-ignore: name */
   identifier: (print, node, path, options) => {
     if (isQuotedIdentifier(node) || isInsideBigqueryQuotedMemberExpr(path)) {
@@ -228,20 +206,6 @@ export const exprMap: CstToDocMap<AllExprNodes> = {
     isQuotedVariable(node) ? print("text") : printIdentifier(node, options),
   parameter: (print, node, path, options) =>
     isQuotedParameter(node) ? print("text") : printIdentifier(node, options),
-};
-
-export const printLiteral = <T>(
-  node: Keyword,
-  options: AllPrettierOptions<T>,
-) => {
-  switch (options.sqlLiteralCase) {
-    case "preserve":
-      return node.text;
-    case "upper":
-      return node.text.toUpperCase();
-    case "lower":
-      return node.text.toLowerCase();
-  }
 };
 
 const printIdentifier = <T>(
