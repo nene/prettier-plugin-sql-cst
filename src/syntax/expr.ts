@@ -138,46 +138,12 @@ export const exprMap: CstToDocMap<AllExprNodes> = {
     group(["[", indent([softline, print("expr")]), softline, "]"]),
   array_subscript_specifier: (print) => print(["specifierKw", "args"]),
   array_slice_specifier: (print) => [print("from"), ":", print("to")],
-  func_call: (print) => {
-    const fnCall = print(["name", "args"]);
-    const extras = print(["filter", "over"]);
-    if (extras.length > 1) {
-      return group([fnCall, indent([line, join(line, extras)])]);
-    } else {
-      return group(join(" ", [fnCall, ...extras]));
-    }
-  },
-  func_args: (print, node) =>
-    join(line, [
-      ...print(["distinctKw", "args"]),
-      ...(node.nullHandlingKw ? print.spaced("nullHandlingKw") : []),
-      ...print(["orderBy", "limit", "having"]),
-    ]),
-  filter_arg: (print) => print.spaced(["filterKw", "where"]),
-  over_arg: (print) => print.spaced(["overKw", "window"]),
-  having_arg: (print) => print.spaced(["havingKw", "minMaxKw", "expr"]),
-  named_arg: (print) =>
-    group([
-      print("name"),
-      " ",
-      print("operator"),
-      indent([line, print("value")]),
-    ]),
-  cast_expr: (print) => print(["castKw", "args"]),
-  cast_arg: (print) => print.spaced(["expr", "asKw", "dataType", "format"]),
-  cast_format: (print) => print.spaced(["formatKw", "string", "timezone"]),
-  cast_format_timezone: (print) => print.spaced(["atTimeZoneKw", "timezone"]),
   cast_operator_expr: (print) => [
     print("left"),
     print("operator"),
     print("right"),
   ],
   string_with_charset: (print) => ["_", print(["charset", "string"])],
-  raise_expr: (print) => print(["raiseKw", "args"]),
-  raise_expr_type: (print) => print("typeKw"),
-  extract_expr: (print) => print(["extractKw", "args"]),
-  extract_from: (print) => print.spaced(["unit", "fromKw", "expr"]),
-  week_expr: (print) => print(["weekKw", "args"]),
   array_literal_expr: (print) => print(["arrayKw", "expr"]),
   array_expr: (print) =>
     group(["[", indent([softline, print("expr")]), softline, "]"]),
