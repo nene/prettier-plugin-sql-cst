@@ -2,7 +2,7 @@ import { AllFuncCallNodes } from "sql-parser-cst";
 import { CstToDocMap } from "../CstToDocMap";
 import { group, indent, join, line } from "../print_utils";
 
-export const funcCallMap: CstToDocMap<AllFuncCallNodes> = {
+export const funcCallMap: Partial<CstToDocMap<AllFuncCallNodes>> = {
   func_call: (print) => {
     const fnCall = print(["name", "args"]);
     const extras = print(["filter", "over"]);
@@ -28,13 +28,20 @@ export const funcCallMap: CstToDocMap<AllFuncCallNodes> = {
       print("operator"),
       indent([line, print("value")]),
     ]),
-  cast_expr: (print) => print(["castKw", "args"]),
-  cast_arg: (print) => print.spaced(["expr", "asKw", "dataType", "format"]),
+
+  // cast(expr AS type)
+  cast_func_args: (print) =>
+    print.spaced(["expr", "asKw", "dataType", "format"]),
   cast_format: (print) => print.spaced(["formatKw", "string", "timezone"]),
   cast_format_timezone: (print) => print.spaced(["atTimeZoneKw", "timezone"]),
-  raise_expr: (print) => print(["raiseKw", "args"]),
-  raise_expr_type: (print) => print("typeKw"),
-  extract_expr: (print) => print(["extractKw", "args"]),
-  extract_from: (print) => print.spaced(["unit", "fromKw", "expr"]),
-  week_expr: (print) => print(["weekKw", "args"]),
+
+  // raise(LEVEL, expr)
+  raise_func_args: (print, node) =>
+    node.expr ? join(", ", print(["typeKw", "expr"])) : print("typeKw"),
+
+  // extract(DAY FROM expr)
+  extract_func_args: (print) => print.spaced(["unit", "fromKw", "expr"]),
+
+  // week(MONDAY)
+  week_unit: (print) => print(["weekKw", "args"]),
 };
